@@ -1,5 +1,5 @@
 /* PIXEL FORGE PWA shell — GitHub Pages project-site safe. */
-const CACHE_NAME = 'pixel-forge-shell-v1.4.2';
+const CACHE_NAME = 'pixel-forge-shell-v1.4.1';
 const APP_BASE = new URL('./', self.registration.scope);
 const APP_SHELL_FILES = [
   'index.html',
@@ -16,7 +16,7 @@ const appURL = (path) => new URL(path, APP_BASE).href;
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // These URLs are relative to the registered /PIXEL-FORGE/ scope.
+    // Any missing file fails installation. Keep this list aligned with the repo root.
     await cache.addAll(APP_SHELL_FILES.map(appURL));
     await self.skipWaiting();
   })());

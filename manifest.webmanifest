@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "./index.html",
   "name": "PIXEL FORGE — Pixel Art Studio",
   "short_name": "Pixel Forge",
   "description": "Редактор пиксель-арта и покадровой анимации.",
   "lang": "ru",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "display_override": [
