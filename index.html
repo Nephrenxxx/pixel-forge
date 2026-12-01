@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101116">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pixel Forge">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <meta name="description" content="PIXEL FORGE — редактор пиксель-арта и покадровой анимации.">
+  <title>PIXEL FORGE v1.4.2 — Pixel Art Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" id="appTopbar">
+      <a class="brand" href="#home" aria-label="Pixel Forge — главная">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">PIXEL<span>FORGE</span></span>
+        <span class="brand-edition">STUDIO</span>
+      </a>
+
+      <div class="project-heading">
+        <span class="eyebrow">CURRENT PROJECT</span>
+        <label class="project-name-wrap" for="projectName">
+          <input id="projectName" class="project-name" type="text" value="untitled_sprite" maxlength="40" spellcheck="false" aria-label="Название проекта">
+          <span class="edit-glyph" aria-hidden="true">✎</span>
+        </label>
+      </div>
+
+      <div class="top-actions">
+        <span class="save-state"><span class="save-dot"></span><span id="saveStatus">LOCAL PROJECT</span></span>
+        <button class="button button-quiet install-app-button" id="installAppBtn" type="button" title="Установить PIXEL FORGE на устройство" hidden>Установить приложение <span aria-hidden="true">↧</span></button>
+        <button class="button button-quiet" id="resetProjectBtn" type="button" title="Создать новый проект">Новый проект <span aria-hidden="true">＋</span></button>
+        <button class="button button-quiet" id="openImportBtn" type="button" title="Импортировать PNG">Импорт PNG <span aria-hidden="true">⇩</span></button>
+        <button class="button button-primary" id="openExportBtn" type="button"><span aria-hidden="true">⇧</span> Экспорт</button>
+      </div>
+    </header>
+
+    <section class="start-screen" id="startScreen" aria-labelledby="startTitle">
+      <div class="start-copy">
+        <span class="start-kicker"><span class="live-indicator"></span> PIXEL ART / ANIMATION WORKSPACE</span>
+        <h1 id="startTitle">Каждый пиксель<br><em>имеет значение.</em></h1>
+        <p>Нарисуй персонажа, собери спрайт и оживи его покадровой анимацией. Начни с чистого холста — его размер можно выбрать заранее.</p>
+        <div class="start-features">
+          <span><b>01</b> PIXEL EDITOR</span>
+          <span><b>02</b> FRAME ANIMATION</span>
+          <span><b>03</b> PNG · GIF · SPRITE SHEET</span>
+        </div>
+        <div class="start-art" aria-hidden="true">
+          <div class="start-art-label">FIG. 001 / LITTLE CREATURE</div>
+          <div class="pixel-creature">
+            <i class="p p1"></i><i class="p p2"></i><i class="p p3"></i><i class="p p4"></i><i class="p p5"></i><i class="p p6"></i><i class="p p7"></i><i class="p p8"></i><i class="p p9"></i><i class="p p10"></i><i class="p p11"></i><i class="p p12"></i><i class="p p13"></i><i class="p p14"></i><i class="p p15"></i><i class="p p16"></i><i class="p p17"></i><i class="p p18"></i><i class="p p19"></i><i class="p p20"></i><i class="p p21"></i><i class="p p22"></i><i class="p p23"></i><i class="p p24"></i><i class="p p25"></i>
+          </div>
+          <span class="start-art-coordinate">X: 016 / Y: 016</span>
+        </div>
+      </div>
+
+      <div class="start-card panel">
+        <div class="start-card-top"><span class="section-kicker">NEW PROJECT</span><span class="start-card-index">01 / 01</span></div>
+        <h2>Создать холст</h2>
+        <p class="start-card-description">Выбери разрешение в пикселях. Размер можно изменить и позже.</p>
+        <label class="start-label">БЫСТРЫЙ ВЫБОР</label>
+        <div class="resolution-presets" role="group" aria-label="Готовые размеры холста">
+          <button type="button" class="resolution-chip" data-start-size="16">16<small>PX</small></button>
+          <button type="button" class="resolution-chip" data-start-size="24">24<small>PX</small></button>
+          <button type="button" class="resolution-chip selected" data-start-size="32">32<small>PX</small></button>
+          <button type="button" class="resolution-chip" data-start-size="48">48<small>PX</small></button>
+          <button type="button" class="resolution-chip" data-start-size="64">64<small>PX</small></button>
+          <button type="button" class="resolution-chip" data-start-size="96">96<small>PX</small></button>
+          <button type="button" class="resolution-chip" data-start-size="128">128<small>PX</small></button>
+        </div>
+        <div class="custom-resolution">
+          <label for="startSizeInput">СВОЙ РАЗМЕР</label>
+          <div class="resolution-input-wrap"><input id="startSizeInput" type="number" min="8" max="128" step="1" value="32" inputmode="numeric"><span>×</span><strong id="startSizeEcho">32 PX</strong></div>
+          <small>Квадратный холст · от 8 до 128 пикселей</small>
+        </div>
+        <button class="button button-primary create-canvas-button" id="createProjectBtn" type="button">Создать холст <span aria-hidden="true">↗</span></button>
+        <button class="resume-project-button" id="resumeProjectBtn" type="button" hidden>↶ Продолжить последний проект</button>
+        <div class="start-card-footer"><span>LOCAL FIRST</span><span>NO ACCOUNT · NO LIMITS</span></div>
+      </div>
+      <div class="start-bottomline"><span>PIXEL FORGE STUDIO</span><span>DESIGN IN PIXELS. THINK IN FRAMES.</span></div>
+    </section>
+
+    <main class="studio-layout" id="home">
+      <aside class="tool-rail panel" aria-label="Инструменты рисования">
+        <div class="rail-heading">
+          <span class="rail-label">ИНСТРУМЕНТЫ</span>
+          <span class="rail-subtitle">Выбери действие</span>
+        </div>
+        <div class="tool-stack" role="toolbar" aria-label="Инструменты рисования">
+          <button class="tool-button active" data-tool="pencil" type="button" title="Карандаш (B)" aria-label="Карандаш">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.8 10.9-10.9 3.2 3.2L7.2 20H4v-3.2Z"/><path d="m13.7 7.1 3.2 3.2M4 20l3.8-.8"/></svg><span class="tool-name">Карандаш</span><kbd>B</kbd>
+          </button>
+          <button class="tool-button" data-tool="eraser" type="button" title="Ластик (E)" aria-label="Ластик">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.8 14.2 9.9-9.9a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8L11 19H7.8l-4-4a2 2 0 0 1 0-2.8Z"/><path d="m9 9 6 6M11 19h9"/></svg><span class="tool-name">Ластик</span><kbd>E</kbd>
+          </button>
+          <button class="tool-button" data-tool="spray" type="button" title="Аэрограф (S)" aria-label="Аэрограф">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v8H8zM10 12v3l-3 2v3h10v-3l-3-2v-3"/><path d="M18 5h2M19 9h2M17 2h2"/></svg><span class="tool-name">Аэрограф</span><kbd>S</kbd>
+          </button>
+          <button class="tool-button" data-tool="fill" type="button" title="Заливка (G)" aria-label="Заливка">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 7-7 8 8-7 7H7l-3-3v-5Z"/><path d="m9 7 8 8M16 18h5M18.5 15.5v5"/></svg><span class="tool-name">Заливка</span><kbd>G</kbd>
+          </button>
+          <button class="tool-button" data-tool="eyedropper" type="button" title="Пипетка (I)" aria-label="Пипетка">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5 4 4M13 7l4 4-8.8 8.8H4v-4.2L13 7Z"/><path d="m16 3 5 5M4 20l-1 1"/></svg><span class="tool-name">Пипетка</span><kbd>I</kbd>
+          </button>
+          <button class="tool-button" data-tool="replace" type="button" title="Замена цвета (C)" aria-label="Замена цвета">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h12l-3-3M19 17H7l3 3"/><path d="M17 4 20 7l-3 3M7 14l-3 3 3 3"/></svg><span class="tool-name">Замена цвета</span><kbd>C</kbd>
+          </button>
+          <button class="tool-button" data-tool="line" type="button" title="Линия (L)" aria-label="Линия">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></svg><span class="tool-name">Линия</span><kbd>L</kbd>
+          </button>
+          <button class="tool-button" data-tool="rect" type="button" title="Прямоугольник (R)" aria-label="Прямоугольник">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1"/></svg><span class="tool-name">Прямоугольник</span><kbd>R</kbd>
+          </button>
+          <button class="tool-button" data-tool="ellipse" type="button" title="Эллипс (O)" aria-label="Эллипс">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="8" ry="6.5"/></svg><span class="tool-name">Эллипс</span><kbd>O</kbd>
+          </button>
+          <button class="tool-button" data-tool="lighten" type="button" title="Осветлитель (U)" aria-label="Осветлитель">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="tool-name">Осветлитель</span><kbd>U</kbd>
+          </button>
+          <button class="tool-button" data-tool="darken" type="button" title="Затемнитель (J)" aria-label="Затемнитель">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5 8 8 0 1 0 19.5 14.2Z"/><path d="M16 4v4m-2-2h4"/></svg><span class="tool-name">Затемнитель</span><kbd>J</kbd>
+          </button>
+        </div>
+        <div class="tool-utility-row">
+          <button class="tool-utility" id="undoBtn" type="button" title="Отменить — Ctrl+Z"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-2"/></svg><span>Отмена</span><kbd>Ctrl Z</kbd></button>
+          <button class="tool-utility" id="redoBtn" type="button" title="Повторить — Ctrl+Y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5m5 5h-9a7 7 0 0 0 0 14h2"/></svg><span>Повтор</span><kbd>Ctrl Y</kbd></button>
+        </div>
+      </aside>
+      <section class="workspace-column" aria-label="Рабочая область">
+        <div class="workspace-toolbar panel">
+          <div class="workspace-context">
+            <span class="live-indicator"></span>
+            <span>CANVAS</span>
+            <span class="context-separator">/</span>
+            <span id="canvasDimensions">32 × 32 PX</span>
+          </div>
+          <div class="workspace-controls">
+            <button class="icon-button" id="gridToggleBtn" type="button" aria-pressed="true" title="Показать или скрыть сетку">▦</button>
+            <span class="control-divider"></span>
+            <button class="icon-button" id="zoomOutBtn" type="button" title="Уменьшить масштаб">−</button>
+            <span class="zoom-value" id="zoomValue">12×</span>
+            <button class="icon-button" id="zoomInBtn" type="button" title="Увеличить масштаб">+</button>
+            <button class="icon-button" id="fitCanvasBtn" type="button" title="Вписать холст">⤢</button>
+          </div>
+        </div>
+
+        <div class="canvas-stage panel" id="canvasStage">
+          <div class="stage-corner corner-tl"></div><div class="stage-corner corner-tr"></div>
+          <div class="stage-corner corner-bl"></div><div class="stage-corner corner-br"></div>
+          <div class="canvas-wrap" id="canvasWrap">
+            <div class="canvas-checker" id="canvasChecker">
+              <canvas id="artCanvas" width="32" height="32" aria-label="Пиксельный холст. Используйте инструменты рисования."></canvas>
+              <div class="pixel-grid-overlay" id="pixelGridOverlay" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="stage-caption stage-caption-left"><span class="caption-key">✦</span> PIXEL PERFECT WORKSPACE</div>
+          <div class="stage-caption stage-caption-right"><span id="cursorPosition">X: 00 / Y: 00</span></div>
+        </div>
+
+        <section class="timeline-panel panel" aria-label="Таймлайн анимации">
+          <div class="timeline-header">
+            <div class="timeline-title-group">
+              <span class="section-kicker">MOTION DECK</span>
+              <h2>Таймлайн <span id="frameCountLabel">01 FRAME</span></h2>
+            </div>
+            <div class="timeline-actions">
+              <label class="frame-mode-toggle" title="Новый кадр начнётся с полной копии текущего">
+                <input id="copyPreviousFrameInput" type="checkbox">
+                <span class="check-visual" aria-hidden="true"></span>
+                <span>Копировать прошлый</span>
+              </label>
+              <label class="frame-mode-toggle ghost-mode-toggle" title="Показывать предыдущий кадр полупрозрачным при рисовании">
+                <input id="onionSkinInput" type="checkbox" checked>
+                <span class="check-visual" aria-hidden="true"></span>
+                <span>Показывать призрак</span>
+              </label>
+              <div class="fps-control">
+                <label for="fpsInput">FPS</label>
+                <input id="fpsInput" type="number" min="1" max="24" value="8">
+              </div>
+              <button class="icon-button play-button" id="playBtn" type="button" title="Воспроизвести анимацию" aria-label="Воспроизвести анимацию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg></button>
+              <button class="icon-button add-frame-button" id="addFrameBtn" type="button" title="Добавить кадр" aria-label="Добавить кадр"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+          <div class="frames-strip" id="framesStrip" aria-label="Кадры анимации">
+            <button class="add-frame-card" id="addFrameCardBtn" type="button" aria-label="Добавить новый кадр"><span>＋</span><small>ДОБАВИТЬ</small></button>
+          </div>
+          <div class="timeline-footer">
+            <span id="timelineHint">Выберите кадр или добавьте новый для анимации</span>
+            <div class="timeline-footer-actions">
+              <button class="text-button" id="duplicateFrameBtn" type="button">⧉ Дублировать</button>
+              <button class="text-button danger-text" id="deleteFrameBtn" type="button">× Удалить</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="inspector-column" aria-label="Настройки и палитра">
+        <section class="panel inspector-panel">
+          <div class="panel-heading">
+            <div><span class="section-kicker">COLOR LAB</span><h2>Палитра</h2></div>
+            <span class="palette-count" id="paletteCount">64 COLORS</span>
+          </div>
+          <div class="active-color-row">
+            <label class="color-chip-wrap" for="colorPicker" title="Выбрать произвольный цвет">
+              <input id="colorPicker" type="color" value="#a4f46b" aria-label="Выбрать цвет">
+              <span class="color-chip-icon">＋</span>
+            </label>
+            <div class="active-color-info"><span>ACTIVE COLOR</span><strong id="activeColorHex">#A4F46B</strong></div>
+            <button class="icon-button mini-icon" id="addColorBtn" type="button" title="Добавить цвет в палитру">＋</button>
+          </div>
+          <div class="palette-grid" id="paletteGrid" aria-label="Цвета палитры"></div>
+          <div class="palette-bottom"><span>PIXEL PALETTE / 64 SHADES</span><button class="text-button" id="resetPaletteBtn" type="button">Сбросить</button></div>
+        </section>
+
+        <section class="panel settings-panel">
+          <div class="panel-heading compact-heading"><div><span class="section-kicker">DOCUMENT</span><h2>Холст</h2></div></div>
+          <div class="setting-row">
+            <label for="canvasSizeSelect">Разрешение</label>
+            <div class="select-wrap"><select id="canvasSizeSelect"><option value="16">16 × 16</option><option value="24">24 × 24</option><option value="32" selected>32 × 32</option><option value="48">48 × 48</option><option value="64">64 × 64</option><option value="96">96 × 96</option><option value="128">128 × 128</option></select><span>⌄</span></div>
+          </div>
+          <div class="setting-row">
+            <label for="gridOpacityInput">Контраст сетки</label>
+            <div class="range-wrap"><input id="gridOpacityInput" type="range" min="5" max="35" value="14"><span id="gridOpacityValue">14%</span></div>
+          </div>
+          <div class="setting-row brush-setting-row">
+            <label for="brushSizeInput">Толщина кисти</label>
+            <div class="range-wrap brush-range-wrap"><input id="brushSizeInput" type="range" min="1" max="16" step="1" value="1"><span id="brushSizeValue">1 px</span></div>
+          </div>
+          <div class="setting-row">
+            <label for="onionOpacityInput">Прозрачность прошлого кадра</label>
+            <div class="range-wrap"><input id="onionOpacityInput" type="range" min="5" max="45" value="24"><span id="onionOpacityValue">24%</span></div>
+          </div>
+          <div class="setting-row setting-row-toggle">
+            <label for="filledShapeToggle">Заливка фигур</label>
+            <label class="switch"><input id="filledShapeToggle" type="checkbox"><span class="switch-track"></span></label>
+          </div>
+        </section>
+
+        <section class="panel frame-settings-panel">
+          <div class="panel-heading compact-heading"><div><span class="section-kicker">FRAME PROPERTIES</span><h2>Кадр</h2></div></div>
+          <div class="setting-row">
+            <label for="frameDurationInput">Длительность</label>
+            <div class="number-suffix"><input id="frameDurationInput" type="number" min="20" max="2000" step="10" value="120"><span>MS</span></div>
+          </div>
+          <div class="setting-note"><span class="note-mark">i</span><span>Каждый кадр хранит собственную длительность воспроизведения.</span></div>
+        </section>
+
+        <div class="inspector-tip"><span class="tip-spark">✦</span><span><strong>PIXEL TIP</strong> Используй небольшую палитру, чтобы сохранить цельный стиль спрайта.</span></div>
+      </aside>
+    </main>
+
+    <template id="frameTemplate">
+    <button class="frame-card" type="button">
+      <span class="frame-thumb"><canvas width="48" height="48"></canvas></span>
+      <span class="frame-meta"><span class="frame-number"></span><span class="frame-duration"></span></span>
+    </button>
+  </template>
+
+  <footer class="statusbar">
+      <div class="status-left"><span class="status-pulse"></span><span>READY TO CREATE</span><span class="status-divider">/</span><span id="statusTool">PENCIL TOOL</span><span class="status-divider">/</span><span class="shortcut-hint">CTRL + Z · UNDO</span></div>
+      <div class="status-right"><span id="statusCanvas">32 × 32</span><span class="status-divider">·</span><span id="statusZoom">12× ZOOM</span><span class="status-divider">·</span><span>LOCAL STORAGE</span></div>
+    </footer>
+  </div>
+
+  <input class="visually-hidden-file" id="singlePngInput" type="file" accept="image/png,.png">
+  <input class="visually-hidden-file" id="sequencePngInput" type="file" accept="image/png,.png" multiple webkitdirectory directory>
+
+  <dialog class="import-dialog" id="importDialog" aria-labelledby="importTitle">
+    <div class="dialog-topline"><span class="section-kicker">INPUT STATION</span><button class="icon-button" id="closeImportBtn" type="button" aria-label="Закрыть">×</button></div>
+    <div class="dialog-heading"><div class="import-icon">⇩</div><div><h2 id="importTitle">Импорт PNG</h2><p>Загрузи один рисунок или последовательность кадров из папки.</p></div></div>
+    <div class="import-options">
+      <button class="import-option" id="importSingleBtn" type="button"><span class="import-option-icon">▧</span><span><strong>Один PNG-файл</strong><small>Импортировать изображение в выбранный кадр</small></span><span class="option-arrow">↗</span></button>
+      <button class="import-option" id="importSequenceBtn" type="button"><span class="import-option-icon">▦</span><span><strong>Папка с кадрами PNG</strong><small>Добавить файлы из папки в таймлайн по имени</small></span><span class="option-arrow">↗</span></button>
+    </div>
+    <p class="import-footnote">Прозрачность PNG сохраняется. При разных размерах можно подогнать изображения под текущий холст или перейти к исходному размеру.</p>
+  </dialog>
+
+  <dialog class="size-choice-dialog" id="sizeChoiceDialog" aria-labelledby="sizeChoiceTitle">
+    <div class="dialog-topline"><span class="section-kicker">CANVAS SIZE MISMATCH</span><button class="icon-button" id="cancelSizeChoiceBtn" type="button" aria-label="Отмена">×</button></div>
+    <div class="dialog-heading"><div class="import-icon">↔</div><div><h2 id="sizeChoiceTitle">Размеры не совпадают</h2><p id="sizeChoiceDescription">Выбери, как обработать импортируемый PNG.</p></div></div>
+    <div class="size-choice-actions">
+      <button class="button button-primary" id="keepCanvasImportBtn" type="button">Подогнать под текущий холст</button>
+      <button class="button button-quiet" id="nativeSizeImportBtn" type="button">Перейти к исходному размеру</button>
+      <button class="text-button cancel-size-choice" id="cancelSizeChoiceTextBtn" type="button">Отмена</button>
+    </div>
+    <p class="import-footnote">Подгонка сохраняет пропорции и прозрачность. При выборе исходного размера изменится холст всего проекта и всех его кадров.</p>
+  </dialog>
+
+  <dialog class="export-dialog" id="exportDialog" aria-labelledby="exportTitle">
+    <div class="dialog-topline"><span class="section-kicker">OUTPUT STATION</span><button class="icon-button" id="closeExportBtn" type="button" aria-label="Закрыть">×</button></div>
+    <div class="dialog-heading"><div class="export-icon">⇧</div><div><h2 id="exportTitle">Экспорт проекта</h2><p>Выбери формат для своего пиксельного объекта.</p></div></div>
+    <div class="export-options">
+      <button class="export-option" id="exportPngBtn" type="button"><span class="export-option-icon">▧</span><span><strong>PNG Image</strong><small>Текущий кадр · прозрачный фон</small></span><span class="option-arrow">↗</span></button>
+      <button class="export-option" id="exportGifBtn" type="button"><span class="export-option-icon">▶</span><span><strong>Animated GIF</strong><small>Вся анимация · зацикленное воспроизведение</small></span><span class="option-arrow">↗</span></button>
+      <button class="export-option" id="exportSheetBtn" type="button"><span class="export-option-icon">▦</span><span><strong>Sprite Sheet</strong><small>Все кадры в одном PNG-файле</small></span><span class="option-arrow">↗</span></button>
+    </div>
+    <div class="dialog-footer"><span>PIXEL FORGE / EXPORT MODULE</span><span id="exportFrameInfo">1 FRAME · 32 × 32</span></div>
+  </dialog>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
